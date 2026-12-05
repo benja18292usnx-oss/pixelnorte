@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%230A0A0A'/%3E%3Crect x='1' y='1' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='6.5' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='12' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='17.5' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='1' y='23' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='1' width='4' height='4' fill='%23FF6B00'/%3E%3Crect x='6.5' y='6.5' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='12' y='12' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='17.5' y='17.5' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='23' y='1' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='23' y='6.5' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='23' y='12' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='23' y='17.5' width='4' height='4' fill='%23F8FAFC'/%3E%3Crect x='23' y='23' width='4' height='4' fill='%23F8FAFC'/%3E%3C/svg%3E" />
+  <title>PixelNorte — Páginas web para tu negocio</title>
+  <meta name="description" content="PixelNorte diseña y desarrolla páginas web para clientes: modernas, rápidas, adaptadas al celu, con 3D y animaciones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0A0A0A",
+            paper: "#F8FAFC",
+            accent: "#FF6B00",
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "Georgia", "serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, system-ui, sans-serif; }
+    @keyframes hero-rise {
+      from { transform: translateY(80px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .hero-word {
+      animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      white-space: nowrap;
+      letter-spacing: -0.055em;
+      line-height: 0.82;
+    }
+    .logo-px { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease; transform-box: fill-box; transform-origin: center; }
+    .logo-btn.is-anim .logo-px-north { filter: drop-shadow(0 0 6px #FF6B00); }
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+    .wa-fab {
+      height: 3.5rem;
+      width: 3.5rem;
+      border-radius: 9999px;
+      background: #0A0A0A;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #F8FAFC;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      transition: width 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+    .wa-fab .wa-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.45s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease, margin 0.45s ease;
+      margin-left: 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    @media (min-width: 768px) {
+      .wa-fab:hover, .wa-fab:focus-visible {
+        width: 10.25rem;
+        border-color: rgba(255,107,0,0.45);
+        box-shadow: 0 0 0 1px rgba(255,107,0,0.2), 0 0 28px rgba(255,107,0,0.22), 0 8px 30px rgba(0,0,0,0.35);
+      }
+      .wa-fab:hover .wa-label, .wa-fab:focus-visible .wa-label {
+        max-width: 7rem;
+        opacity: 1;
+        margin-left: 0.15rem;
+      }
+    }
+
+    .hero-word {
+      font-size: 15.5vw; /* fallback: llena ~95vw; JS lo ajusta exacto */
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: opacity 1.6s ease-in-out;
+    }
+    .hero-slide.is-active { opacity: 1; z-index: 1; }
+    .hero-slide img {
+      width: 112%;
+      height: 112%;
+      max-width: none;
+      object-fit: cover;
+      object-position: center 40%;
+      will-change: transform;
+    }
+    @keyframes kb-a {
+      from { transform: scale(1) translate(0, 0); }
+      to { transform: scale(1.16) translate(-3.5%, 2%); }
+    }
+    @keyframes kb-b {
+      from { transform: scale(1.08) translate(2%, -1%); }
+      to { transform: scale(1.2) translate(-2%, 2%); }
+    }
+    @keyframes kb-c {
+      from { transform: scale(1.05) translate(-1%, 2%); }
+      to { transform: scale(1.18) translate(3%, -2%); }
+    }
+    .kb-a { animation: kb-a 16s ease-in-out alternate infinite; }
+    .kb-b { animation: kb-b 18s ease-in-out alternate infinite; }
+    .kb-c { animation: kb-c 15s ease-in-out alternate infinite; }
+    .marquee-row {
+      overflow: hidden;
+      transform: translate3d(var(--par, 0px), 0, 0);
+      will-change: transform;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0.85rem;
+      width: max-content;
+      animation: mq-left 42s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track.is-rev { animation: mq-right 50s linear infinite; }
+    @keyframes mq-left {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes mq-right {
+      from { transform: translate3d(-50%, 0, 0); }
+      to { transform: translate3d(0, 0, 0); }
+    }
+    .js .rubros-stage {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .js .rubros-stage.is-in { opacity: 1; transform: translateY(0); }
+    .js .rubros-stage.is-leave-up { opacity: 0; transform: translateY(-80px) scale(0.96); }
+    .js .rubros-stage.is-leave-down { opacity: 0; transform: translateY(80px) scale(0.96); }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-word, .reveal, .logo-px, .wa-fab, .wa-fab .wa-label, .hero-slide img, .marquee-track { animation: none; transition: none; }
+      .js .reveal, .js .rubros-stage { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased overflow-x-hidden">
+  <!-- Menú flotante -->
+  <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
+    <nav class="relative w-full max-w-3xl flex items-center gap-3 sm:gap-6 rounded-full border border-white/10 bg-black/70 backdrop-blur-md pl-3 pr-3 sm:pr-5 py-2 text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)]" aria-label="Principal">
+      <a href="#inicio" class="logo-btn group flex items-center gap-2 shrink-0 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent rounded-full" aria-label="PixelNorte, ir al inicio">
+        <!-- Logo: marca de píxeles (N + punto norte) + wordmark -->
+        <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect class="logo-px" x="1" y="6.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="12" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="17.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="23" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px logo-px-north" x="12" y="1" width="4" height="4" fill="#FF6B00"/>
+          <rect class="logo-px" x="6.5" y="6.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="12" y="12" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="17.5" y="17.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="1" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="6.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="12" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="17.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="23" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="1" width="4" height="4" fill="#F8FAFC"/>
+        </svg>
+        <span class="hidden sm:inline font-sans text-[11px] font-semibold tracking-[0.22em]">PIXELNORTE</span>
+      </a>
+      <button type="button" id="menu-btn" class="ml-auto sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
+        <span class="sr-only">Menú</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 5h10M3 8h10M3 11h10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <div id="menu-panel" class="hidden sm:flex absolute sm:static top-[calc(100%+0.6rem)] left-0 right-0 sm:top-auto mx-0 rounded-2xl sm:rounded-none border border-white/10 sm:border-0 bg-black/90 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-0 p-4 sm:p-0 flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6 text-[11px] font-medium tracking-[0.18em] uppercase">
+        <a href="#proyectos" class="hover:text-white/70 transition-colors">Proyectos</a>
+        <a href="#por-que" class="hover:text-white/70 transition-colors">Por qué una web</a>
+        <a href="#servicios" class="hover:text-white/70 transition-colors">Servicios</a>
+        <a href="#contacto" class="hover:text-white/70 transition-colors">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- HERO -->
+  <section id="inicio" class="scroll-mt-24 relative h-screen overflow-hidden bg-black">
+    <!-- Palabra gigante detrás de las fotos (~95vw, naranja, font-black) -->
+    <div class="absolute inset-x-0 top-[26%] sm:top-[24%] md:top-[16%] z-10 flex justify-center pointer-events-none overflow-hidden">
+      <!-- CAMBIÁ ACÁ LA PALABRA DEL HERO -->
+      <h1 id="hero-word" class="hero-word font-serif font-black uppercase text-accent text-center select-none">PIXELNORTE</h1>
+    </div>
+
+    <!-- Slideshow de rubros: crossfade + Ken Burns. La foto tapa la parte baja de las letras. -->
+    <div class="absolute inset-x-0 bottom-0 z-20 h-[80%] sm:h-[74%] pointer-events-none [mask-image:linear-gradient(to_bottom,transparent_0%,transparent_5%,rgba(0,0,0,0.4)_14%,#000_24%,#000_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,transparent_5%,rgba(0,0,0,0.4)_14%,#000_24%,#000_100%)]">
+      <!-- CAMBIÁ ACÁ EL LINK DE LA FOTO POR LA TUYA (ideal: PNG sin fondo). Cada figure.hero-slide es un rubro: cambiá el src, el srcset, el alt y data-label. -->
+      <figure class="hero-slide is-active" data-label="Casas">
+        <img class="kb-a" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Casa moderna de lujo" width="2400" height="1600" />
+      </figure>
+      <figure class="hero-slide" data-label="Restaurantes">
+        <img class="kb-b" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Interior de un restaurante" width="2400" height="1600" loading="lazy" />
+      </figure>
+      <figure class="hero-slide" data-label="Barberías">
+        <img class="kb-c" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Interior de una barbería" width="2400" height="1600" loading="lazy" />
+      </figure>
+      <figure class="hero-slide" data-label="Peluquerías">
+        <img class="kb-a" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1560066984-138dadb4c035?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Interior de una peluquería" width="2400" height="1600" loading="lazy" />
+      </figure>
+      <figure class="hero-slide" data-label="Cafés">
+        <img class="kb-b" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Interior de un café" width="2400" height="1600" loading="lazy" />
+      </figure>
+      <figure class="hero-slide" data-label="Tiendas">
+        <img class="kb-c" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Interior de una tienda" width="2400" height="1600" loading="lazy" />
+      </figure>
+      <figure class="hero-slide" data-label="Gimnasios">
+        <img class="kb-a" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=2400&q=80&auto=format" srcset="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80&auto=format 1200w, https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=2400&q=80&auto=format 2400w" sizes="100vw" alt="Interior de un gimnasio" width="2400" height="1600" loading="lazy" />
+      </figure>
+    </div>
+
+    <div class="absolute inset-x-0 bottom-0 z-[25] h-44 pointer-events-none bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+    <div class="absolute bottom-7 sm:bottom-9 left-0 right-0 z-30 px-6 pr-20 sm:px-10 md:pr-28 text-center">
+      <p id="hero-slide-label" class="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/70">Casas</p>
+      <p class="mt-2 font-serif text-xl sm:text-2xl md:text-4xl leading-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)]">Hago la página web de cualquier negocio</p>
+    </div>
+  </section>
+
+
+  <!-- Rubros en movimiento: marquesina + reaparece al volver a scrollear -->
+  <section id="rubros" class="scroll-mt-24 bg-black text-paper overflow-hidden py-16 sm:py-24">
+    <div class="px-6 sm:px-8 max-w-6xl mx-auto mb-10 sm:mb-14">
+      <p class="text-[11px] tracking-[0.22em] uppercase text-white/40 mb-3">Cualquier rubro</p>
+      <h2 class="font-serif font-black text-accent text-3xl sm:text-5xl leading-tight">Si tu negocio existe, le hago la web.</h2>
+    </div>
+    <div class="rubros-stage space-y-3 sm:space-y-4">
+      <div class="marquee-row mq-a"><div class="marquee-track"><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format" alt="Casa moderna" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Casas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80&auto=format" alt="Restaurante" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Restaurantes</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80&auto=format" alt="Barbería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Barberías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format" alt="Peluquería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Peluquerías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80&auto=format" alt="Café" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Cafés</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format" alt="Tienda" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Tiendas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80&auto=format" alt="Gimnasio" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Gimnasios</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1200&q=80&auto=format" alt="Panadería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Panaderías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80&auto=format" alt="Casa moderna" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Casas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80&auto=format" alt="Restaurante" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Restaurantes</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80&auto=format" alt="Barbería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Barberías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format" alt="Peluquería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Peluquerías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80&auto=format" alt="Café" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Cafés</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format" alt="Tienda" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Tiendas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80&auto=format" alt="Gimnasio" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Gimnasios</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1200&q=80&auto=format" alt="Panadería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Panaderías</figcaption></figure></div></div>
+      <div class="marquee-row mq-b"><div class="marquee-track is-rev"><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80&auto=format" alt="Restaurante" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Restaurantes</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80&auto=format" alt="Barbería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Barberías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200&q=80&auto=format" alt="Peluquería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Peluquerías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80&auto=format" alt="Café" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Cafés</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200&q=80&auto=format" alt="Tienda" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Tiendas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&q=80&auto=format" alt="Gimnasio" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Gimnasios</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80&auto=format" alt="Hotel" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Hoteles</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format" alt="Oficina" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Oficinas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80&auto=format" alt="Consultorio" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Consultorios</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1200&q=80&auto=format" alt="Taller" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Talleres</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80&auto=format" alt="Restaurante" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Restaurantes</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80&auto=format" alt="Barbería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Barberías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1200&q=80&auto=format" alt="Peluquería" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Peluquerías</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=80&auto=format" alt="Café" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Cafés</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200&q=80&auto=format" alt="Tienda" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Tiendas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1200&q=80&auto=format" alt="Gimnasio" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Gimnasios</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80&auto=format" alt="Hotel" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Hoteles</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format" alt="Oficina" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Oficinas</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1200&q=80&auto=format" alt="Consultorio" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Consultorios</figcaption></figure><figure class="relative shrink-0 w-[68vw] sm:w-[320px] md:w-[360px] aspect-[16/10] overflow-hidden border border-white/10"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1200&q=80&auto=format" alt="Taller" width="1200" height="750" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" /><figcaption class="absolute bottom-0 inset-x-0 px-4 py-3 text-[10px] tracking-[0.22em] uppercase text-white bg-gradient-to-t from-black/70 to-transparent">Talleres</figcaption></figure></div></div>
+    </div>
+  </section>
+
+  <!-- Sobre + servicios -->
+  <section id="servicios" class="scroll-mt-24 bg-paper text-ink">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-32">
+      <div class="reveal grid md:grid-cols-12 gap-10 md:gap-16 mb-24">
+        <p class="md:col-span-3 text-[11px] tracking-[0.22em] uppercase text-ink/50 pt-2">Sobre PixelNorte</p>
+        <div class="md:col-span-9">
+          <h2 class="font-serif font-black text-accent text-[11vw] sm:text-6xl md:text-7xl leading-[0.9] tracking-tight mb-8">Hacemos<br />tu página web.</h2>
+          <p class="max-w-2xl text-lg sm:text-xl leading-relaxed text-ink/80">PixelNorte es un estudio que hace páginas web para clientes. Las diseñamos y desarrollamos a medida: modernas, rápidas, adaptadas al celu, con 3D y animaciones cuando el proyecto lo pide.</p>
+        </div>
+      </div>
+
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-px border border-[rgba(15,23,42,0.08)] bg-[rgba(15,23,42,0.08)]">
+        <article class="bg-paper p-8 sm:p-10 min-h-[220px] flex flex-col">
+          <span class="font-serif text-accent text-3xl mb-6">01</span>
+          <h3 class="font-serif text-2xl font-bold mb-3">Diseño a medida</h3>
+          <p class="text-sm leading-relaxed text-ink/70">Una web pensada para tu negocio, no una plantilla genérica.</p>
+        </article>
+        <article class="bg-paper p-8 sm:p-10 min-h-[220px] flex flex-col">
+          <span class="font-serif text-accent text-3xl mb-6">02</span>
+          <h3 class="font-serif text-2xl font-bold mb-3">Desarrollo web</h3>
+          <p class="text-sm leading-relaxed text-ink/70">La armamos completa, lista para que la abras en el celular o en la compu.</p>
+        </article>
+        <article class="bg-paper p-8 sm:p-10 min-h-[220px] flex flex-col">
+          <span class="font-serif text-accent text-3xl mb-6">03</span>
+          <h3 class="font-serif text-2xl font-bold mb-3">Rápida y para el celu</h3>
+          <p class="text-sm leading-relaxed text-ink/70">Se ve bien en el teléfono, carga rápido y se entiende de una.</p>
+        </article>
+        <article class="bg-paper p-8 sm:p-10 min-h-[220px] flex flex-col">
+          <span class="font-serif text-accent text-3xl mb-6">04</span>
+          <h3 class="font-serif text-2xl font-bold mb-3">3D y animaciones</h3>
+          <p class="text-sm leading-relaxed text-ink/70">Movimiento y 3D cuando aportan, sin recargar ni hacer lenta la página.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué una web -->
+  <section id="por-que" class="scroll-mt-24 bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-32">
+      <div class="reveal mb-16 sm:mb-20 max-w-4xl">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-white/40 mb-5">La diferencia</p>
+        <h2 class="font-serif font-black text-accent text-[10vw] sm:text-6xl md:text-7xl leading-[0.92] tracking-tight">¿Por qué tu negocio necesita una web?</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 sm:gap-6 mb-24">
+        <div class="reveal rounded-sm border border-white/10 p-8 sm:p-10">
+          <div class="flex items-center gap-3 mb-8">
+            <span class="inline-flex h-8 w-8 items-center justify-center border border-white/20 text-white/80" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3L3 11" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <h3 class="text-[11px] tracking-[0.22em] uppercase text-white/60">Desventajas de no tenerla</h3>
+          </div>
+          <ul class="space-y-6 text-[15px] sm:text-base leading-relaxed text-white/85">
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/40"></span><span>Te buscan en Google, no te encuentran y se van con la competencia.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/40"></span><span>Parecés menos profesional: cuesta más generar confianza.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/40"></span><span>Dependés solo de las redes, y el algoritmo cambia cuando se le canta.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/40"></span><span>Fuera de horario no vendés ni respondés: tu negocio se apaga.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/40"></span><span>No aparecés en las búsquedas ni en Google Maps.</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal rounded-sm border border-white/10 p-8 sm:p-10 bg-white/[0.03]">
+          <div class="flex items-center gap-3 mb-8">
+            <span class="inline-flex h-8 w-8 items-center justify-center border border-accent/50 text-accent" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.2l3 3.3 6-7" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+            </span>
+            <h3 class="text-[11px] tracking-[0.22em] uppercase text-white/60">Ventajas de tenerla</h3>
+          </div>
+          <ul class="space-y-6 text-[15px] sm:text-base leading-relaxed text-white/85">
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span><span>Te encuentran las 24 horas, todos los días.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span><span>Más confianza: tu negocio se ve profesional.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span><span>Tu catálogo o tus servicios quedan siempre a la vista.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span><span>Contacto directo por WhatsApp, en un toque.</span></li>
+            <li class="flex gap-4"><span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"></span><span>La web es tuya: no depende de un algoritmo.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Datos verificados: no redondear ni adornar -->
+      <div class="reveal">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-white/40 mb-10">Lo que dicen los datos</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10">
+          <figure class="bg-ink p-7 sm:p-8 flex flex-col">
+            <p class="font-serif font-black text-accent text-5xl sm:text-6xl leading-none tracking-tight">85%</p>
+            <p class="mt-5 text-sm leading-relaxed text-white/80">de los consumidores en Argentina buscó información online antes de comprar en una tienda física.</p>
+            <figcaption class="mt-auto pt-6 text-[10px] tracking-wide text-white/40"><a href="https://cace.org.ar/blogs/news/estudio-anual-de-cace-2025-el-ecommerce-como-canal-estructural-del-consumo-argentino" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-white/70">CACE, Estudio Anual 2025</a></figcaption>
+          </figure>
+          <figure class="bg-ink p-7 sm:p-8 flex flex-col">
+            <p class="font-serif font-black text-accent text-5xl sm:text-6xl leading-none tracking-tight">60%</p>
+            <p class="mt-5 text-sm leading-relaxed text-white/80">de los encuestados realiza compras online al menos una vez al mes.</p>
+            <figcaption class="mt-auto pt-6 text-[10px] tracking-wide text-white/40"><a href="https://cace.org.ar/blogs/news/estudio-anual-de-cace-2025-el-ecommerce-como-canal-estructural-del-consumo-argentino" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-white/70">CACE, Estudio Anual 2025</a></figcaption>
+          </figure>
+          <figure class="bg-ink p-7 sm:p-8 flex flex-col">
+            <p class="font-serif font-black text-accent text-5xl sm:text-6xl leading-none tracking-tight">25,1&nbsp;M</p>
+            <p class="mt-5 text-sm leading-relaxed text-white/80">Compradores online en Argentina en 2025 (se sumaron 1.338.952 ese año).</p>
+            <figcaption class="mt-auto pt-6 text-[10px] tracking-wide text-white/40"><a href="https://cace.org.ar/blogs/news/estudio-anual-de-cace-2025-el-ecommerce-como-canal-estructural-del-consumo-argentino" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-white/70">CACE, Estudio Anual 2025</a></figcaption>
+          </figure>
+          <figure class="bg-ink p-7 sm:p-8 flex flex-col">
+            <p class="font-serif font-black text-accent text-5xl sm:text-6xl leading-none tracking-tight">98%</p>
+            <p class="mt-5 text-sm leading-relaxed text-white/80">de los consumidores usó internet para informarse sobre negocios locales en 2022.</p>
+            <figcaption class="mt-auto pt-6 text-[10px] tracking-wide text-white/40"><a href="https://www.brightlocal.com/research/local-consumer-review-survey-2023/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-white/70">BrightLocal, Local Consumer Review Survey 2023</a></figcaption>
+          </figure>
+          <figure class="bg-ink p-7 sm:p-8 flex flex-col">
+            <p class="font-serif font-black text-accent text-5xl sm:text-6xl leading-none tracking-tight">89%</p>
+            <p class="mt-5 text-sm leading-relaxed text-white/80">de los consumidores dijo que es importante que un negocio chico tenga sitio web. Encuesta en EE.UU.</p>
+            <figcaption class="mt-auto pt-6 text-[10px] tracking-wide text-white/40"><a href="https://www.prnewswire.com/news-releases/consumer-expectations-vs-retailers-reality-godaddy-surveys-of-small-businesses-and-consumers-show-disparity-302003780.html" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-white/70">GoDaddy, 2023</a></figcaption>
+          </figure>
+          <figure class="bg-ink p-7 sm:p-8 flex flex-col">
+            <p class="font-serif font-black text-accent text-5xl sm:text-6xl leading-none tracking-tight">80%</p>
+            <p class="mt-5 text-sm leading-relaxed text-white/80">de consumidores Gen Z y millennials investiga un negocio chico online antes de comprarle por primera vez. Encuesta en EE.UU.</p>
+            <figcaption class="mt-auto pt-6 text-[10px] tracking-wide text-white/40"><a href="https://aboutus.godaddy.net/newsroom/news-releases/press-release-details/2024/Gen-Z-and-Millennials-to-Small-Businesses-Get-Online-or-Get-Left-Behind/default.aspx" target="_blank" rel="noopener noreferrer" class="underline decoration-white/20 hover:text-white/70">GoDaddy, 2024</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos: las 5 webs en vivo -->
+  <section id="proyectos" class="scroll-mt-24 bg-paper text-ink">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-32">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-14 sm:mb-16">
+        <div>
+          <p class="text-[11px] tracking-[0.22em] uppercase text-ink/45 mb-4">Trabajos</p>
+          <h2 class="font-serif font-black text-accent text-[12vw] sm:text-6xl md:text-7xl leading-[0.9] tracking-tight">Proyectos</h2>
+        </div>
+        <p class="sm:max-w-xs text-sm text-ink/60 leading-relaxed">Sitios reales, publicados. Tocá una tarjeta para abrirla en una pestaña nueva.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <a href="https://benja18292usnx-oss.github.io/casa-de-lujo/" target="_blank" rel="noopener noreferrer" class="reveal group md:col-span-7 border border-[rgba(15,23,42,0.08)] bg-paper transition-transform duration-500 ease-out hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <div class="overflow-hidden aspect-[16/10]">
+            <img src="img/casa-de-lujo.jpg" alt="Captura del sitio Casa de Lujo (Montevar)" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" />
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="text-[10px] tracking-[0.2em] uppercase text-ink/45 mb-2">Landing · 3D</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold">Casa de Lujo</h3>
+              <p class="mt-2 text-sm text-ink/70 max-w-md">Residencia de montaña para Montevar: recorrido 3D, ambientes y vista al lago.</p>
+            </div>
+            <span class="text-[11px] tracking-[0.16em] uppercase text-ink/50 group-hover:text-ink">Ver sitio →</span>
+          </div>
+        </a>
+
+        <a href="https://benja18292usnx-oss.github.io/nada-estudio/" target="_blank" rel="noopener noreferrer" class="reveal group md:col-span-5 border border-[rgba(15,23,42,0.08)] bg-paper transition-transform duration-500 ease-out hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <div class="overflow-hidden aspect-[16/10]">
+            <img src="img/nada-estudio.jpg" alt="Captura del sitio Nada Estudio, con la asistente T.E.L.E." class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" />
+          </div>
+          <div class="p-6 sm:p-8">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-ink/45 mb-2">Estudio creativo · 3D</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold">Nada Estudio</h3>
+            <p class="mt-2 text-sm text-ink/70">Web de un estudio creativo de Buenos Aires, con la asistente T.E.L.E.</p>
+          </div>
+        </a>
+
+        <a href="https://benja18292usnx-oss.github.io/chispa-energy/" target="_blank" rel="noopener noreferrer" class="reveal group md:col-span-4 border border-[rgba(15,23,42,0.08)] bg-paper transition-transform duration-500 ease-out hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <div class="overflow-hidden aspect-[16/10]">
+            <img src="img/chispa-energy.jpg" alt="Captura del sitio Chispa Energy, con las latas de sabores" class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" />
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-ink/45 mb-2">Producto · 3D</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">Chispa Energy</h3>
+            <p class="mt-2 text-sm text-ink/70">Sitio de una energética: sabores, 0% azúcar y cafeína de granos de café.</p>
+          </div>
+        </a>
+
+        <a href="https://benja18292usnx-oss.github.io/aura-ia/" target="_blank" rel="noopener noreferrer" class="reveal group md:col-span-4 border border-[rgba(15,23,42,0.08)] bg-paper transition-transform duration-500 ease-out hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <div class="overflow-hidden aspect-[16/10] bg-[#111218]">
+            <img src="img/aura-ia.jpg" alt="Captura del chat de Aura IA" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" />
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-ink/45 mb-2">Producto · App web</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">Aura IA</h3>
+            <p class="mt-2 text-sm text-ink/70">Una IA para charlar, generar imágenes y más, con planes y ajustes.</p>
+          </div>
+        </a>
+
+        <a href="https://benja18292usnx-oss.github.io/esencias-bb/" target="_blank" rel="noopener noreferrer" class="reveal group md:col-span-4 border border-[rgba(15,23,42,0.08)] bg-paper transition-transform duration-500 ease-out hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <div class="overflow-hidden aspect-[16/10]">
+            <img src="img/esencias-bb.jpg" alt="Captura del sitio Esencias BB" class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" />
+          </div>
+          <div class="p-6">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-ink/45 mb-2">Tienda · Catálogo</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">Esencias BB</h3>
+            <p class="mt-2 text-sm text-ink/70">Aromatizadores para el hogar: home spray, difusor y spray de cartera.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="scroll-mt-24 bg-ink text-paper">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-24 sm:py-32">
+      <div class="reveal max-w-3xl">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-white/40 mb-5">Contacto</p>
+        <h2 class="font-serif font-black text-accent text-[16vw] sm:text-8xl leading-[0.85] tracking-tight mb-8">Hablemos.</h2>
+        <p class="text-lg sm:text-xl text-white/75 leading-relaxed max-w-xl mb-12">Contame qué necesita tu negocio y armamos la web. Escribime por WhatsApp y lo vemos.</p>
+        <p class="font-sans text-2xl sm:text-3xl tracking-wide text-white mb-10">+54 9 223 300-1019</p>
+        <a data-wa href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white text-ink px-8 sm:px-10 py-4 text-[12px] font-semibold tracking-[0.18em] uppercase transition-colors duration-300 hover:bg-transparent hover:text-white hover:border-white focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01zm-7.01 15.24h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.42 5.83c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>
+          Escribime por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-black text-paper border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-12 sm:py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+      <a href="#inicio" class="logo-btn group flex items-center gap-3 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm" aria-label="PixelNorte">
+        <svg class="w-11 h-11" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect class="logo-px" x="1" y="1" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="6.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="12" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="17.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="1" y="23" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px logo-px-north" x="12" y="1" width="4" height="4" fill="#FF6B00"/>
+          <rect class="logo-px" x="6.5" y="6.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="12" y="12" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="17.5" y="17.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="1" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="6.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="12" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="17.5" width="4" height="4" fill="#F8FAFC"/>
+          <rect class="logo-px" x="23" y="23" width="4" height="4" fill="#F8FAFC"/>
+        </svg>
+        <span>
+          <span class="block font-sans text-sm font-semibold tracking-[0.22em]">PIXELNORTE</span>
+          <span class="block mt-1 text-[11px] text-white/40">Páginas web para tu negocio</span>
+        </span>
+      </a>
+      <p class="text-sm text-white/45">© 2026 PixelNorte</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp: en móvil solo ícono; en desktop se expande "Hablemos" -->
+  <a data-wa href="#" target="_blank" rel="noopener noreferrer" class="wa-fab fixed bottom-5 right-5 z-[60] flex items-center justify-center overflow-hidden focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent" aria-label="Hablemos por WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01zm-7.01 15.24h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.42 5.83c0 4.55-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z"/></svg>
+    <span class="wa-label">Hablemos</span>
+  </a>
+
+  <script>
+    const WHATSAPP = "5492233001019"; // CAMBIÁ ACÁ TU NÚMERO
+    const WA_MSG = "Hola PixelNorte, quiero una página web para mi negocio";
+
+    (function bindWhatsApp() {
+      const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(WA_MSG);
+      document.querySelectorAll("[data-wa]").forEach(function (el) {
+        el.setAttribute("href", url);
+      });
+    })();
+
+    function fitHeroWord() {
+      const el = document.getElementById("hero-word");
+      if (!el) return;
+      el.style.fontSize = "40px";
+      const w = el.getBoundingClientRect().width || el.scrollWidth;
+      const avail = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) * 0.95;
+      if (w > 0) el.style.fontSize = (40 * avail / w) + "px";
+    }
+    fitHeroWord();
+    window.addEventListener("resize", fitHeroWord);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroWord);
+
+    function animateLogo(root) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (root.classList.contains("is-anim")) return;
+      root.classList.add("is-anim");
+      const pixels = root.querySelectorAll(".logo-px");
+      pixels.forEach(function (px) {
+        const isNorth = px.classList.contains("logo-px-north");
+        const ang = Math.random() * Math.PI * 2;
+        const d = 6 + Math.random() * 10;
+        const x = Math.cos(ang) * d;
+        const y = isNorth ? -8 - Math.random() * 4 : Math.sin(ang) * d;
+        px.style.transform = "translate(" + x + "px," + y + "px)";
+      });
+      setTimeout(function () {
+        pixels.forEach(function (px) { px.style.transform = ""; });
+        setTimeout(function () { root.classList.remove("is-anim"); }, 520);
+      }, 420);
+    }
+    document.querySelectorAll(".logo-btn").forEach(function (btn) {
+      btn.addEventListener("pointerenter", function () { animateLogo(btn); });
+      btn.addEventListener("click", function (e) {
+        animateLogo(btn);
+      });
+    });
+
+    var menuBtn = document.getElementById("menu-btn");
+    var menuPanel = document.getElementById("menu-panel");
+    if (menuBtn && menuPanel) {
+      menuBtn.addEventListener("click", function () {
+        var open = !menuPanel.classList.contains("hidden") && getComputedStyle(menuPanel).display !== "none";
+        /* en sm+ el panel siempre se ve; el botón es sm:hidden */
+        var isOpen = menuPanel.classList.toggle("open-mobile");
+        if (isOpen) {
+          menuPanel.classList.remove("hidden");
+          menuPanel.classList.add("flex");
+        } else {
+          menuPanel.classList.add("hidden");
+          menuPanel.classList.remove("flex");
+        }
+        menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      menuPanel.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          if (window.matchMedia("(max-width: 639px)").matches) {
+            menuPanel.classList.add("hidden");
+            menuPanel.classList.remove("flex", "open-mobile");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+    }
+
+
+    (function heroSlideshow() {
+      const slides = Array.prototype.slice.call(document.querySelectorAll(".hero-slide"));
+      const label = document.getElementById("hero-slide-label");
+      if (!slides.length) return;
+      let i = 0;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const ms = reduced ? 8000 : 5500;
+      setInterval(function () {
+        slides[i].classList.remove("is-active");
+        i = (i + 1) % slides.length;
+        slides[i].classList.add("is-active");
+        if (label) label.textContent = slides[i].getAttribute("data-label") || "";
+        const next = slides[(i + 1) % slides.length].querySelector("img");
+        if (next && next.loading === "lazy") { next.loading = "eager"; }
+      }, ms);
+    })();
+
+    (function rubrosMotion() {
+      const stage = document.querySelector(".rubros-stage");
+      if (!stage) return;
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          const r = entry.boundingClientRect;
+          stage.classList.remove("is-in", "is-leave-up", "is-leave-down");
+          if (entry.isIntersecting) {
+            stage.classList.add("is-in");
+          } else if (r.top < 0) {
+            stage.classList.add("is-leave-up");
+          } else {
+            stage.classList.add("is-leave-down");
+          }
+        });
+      }, { threshold: [0, 0.12, 0.35], rootMargin: "0px 0px 0px 0px" });
+      io.observe(stage);
+
+      var rowA = document.querySelector(".mq-a");
+      var rowB = document.querySelector(".mq-b");
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var rect = stage.getBoundingClientRect();
+          var p = (window.innerHeight - rect.top) / (window.innerHeight + rect.height || 1);
+          var x = (p - 0.5) * 90;
+          if (rowA) rowA.style.setProperty("--par", x + "px");
+          if (rowB) rowB.style.setProperty("--par", (-x * 1.25) + "px");
+          ticking = false;
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("touchmove", onScroll, { passive: true });
+      onScroll();
+    })();
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  </script>
+</body>
+</html>
