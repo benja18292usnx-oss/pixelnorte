@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://benja18292usnx-oss.github.io/pixelnorte/sitemap.xml
