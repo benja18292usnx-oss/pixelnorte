@@ -28,8 +28,10 @@
 
   <link rel="stylesheet" href="./assets/base.css" />
   <link rel="stylesheet" href="./assets/site.css" />
+  <link rel="stylesheet" href="./assets/premium.css" />
   <script defer src="./assets/medicion.js"></script>
   <script defer src="./assets/site.js"></script>
+  <script type="module" src="./assets/premium.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -167,6 +169,24 @@
     </div>
   </section>
 
+
+
+  <section id="pn-studio" aria-labelledby="pn-studio-title">
+    <div class="pn-studio-inner">
+      <div>
+        <p class="pn-studio-eyebrow">PixelNorte / Diseño de nueva generación</p>
+        <h2 class="pn-studio-title" id="pn-studio-title">Tu marca.<br><em>Otra</em><br>dimensión.</h2>
+        <p class="pn-studio-description">Diseñamos experiencias digitales que destacan. Páginas rápidas, adaptadas a cada pantalla y con detalles 3D que hacen memorable tu negocio.</p>
+        <div class="pn-studio-features"><span>Diseño exclusivo</span><span>3D interactivo</span><span>Mobile first</span></div>
+        <a class="pn-studio-link" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="pn-studio-stage" role="img" aria-label="Escultura interactiva tridimensional del símbolo N de PixelNorte. Arrastrá para rotarla.">
+        <span class="pn-studio-fallback" aria-hidden="true">N</span>
+        <canvas id="pn-studio-canvas" aria-hidden="true"></canvas>
+        <span class="pn-studio-chip">Experiencia 3D interactiva</span>
+      </div>
+    </div>
+  </section>
 
   <!-- GANCHO: dolor + respuesta -->
   <section id="gancho" class="scroll-mt-24 bg-paper text-ink">
