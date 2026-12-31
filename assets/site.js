@@ -1,17 +1,5 @@
 (() => {
   "use strict";
-  function fitHeroWord() {
-    const el = document.getElementById("hero-word");
-    if (!el) return;
-    el.style.fontSize = "40px";
-    const w = el.getBoundingClientRect().width || el.scrollWidth;
-    const avail = Math.max(document.documentElement.clientWidth, window.innerWidth || 0) * 0.95;
-    if (w > 0) el.style.fontSize = (40 * avail / w) + "px";
-  }
-  fitHeroWord();
-  window.addEventListener("resize", fitHeroWord);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroWord);
-
   function animateLogo(root) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (root.classList.contains("is-anim")) return;
@@ -57,57 +45,6 @@
     }
   });
   matchMedia("(min-width: 768px)").addEventListener("change", () => menu(false));
-
-  (function heroSlideshow() {
-    const hero = document.getElementById("inicio");
-    const slides = Array.from(hero.querySelectorAll(".hero-slide"));
-    const caption = document.getElementById("hero-slide-label");
-    const toggle = document.getElementById("pn-pause");
-    let active = 0, timer, busy = false, visible = true;
-    let paused = reducedMotion.matches || !!navigator.connection?.saveData;
-    function schedule() {
-      clearTimeout(timer);
-      const still = paused || document.hidden || !visible;
-      hero.classList.toggle("is-still", still);
-      toggle.setAttribute("aria-label", paused ? "Reproducir fotos" : "Pausar fotos");
-      if (!still && !busy) timer = setTimeout(() => next(false), 5800);
-    }
-    async function next(manual) {
-      if (busy) return;
-      clearTimeout(timer);
-      busy = true;
-      for (let step = 1; step < slides.length; step++) {
-        const dest = (active + step) % slides.length;
-        const slide = slides[dest];
-        const template = slide.querySelector("template");
-        if (template) template.replaceWith(template.content.cloneNode(true));
-        const img = slide.querySelector("img");
-        try { await img.decode(); } catch { if (!img.naturalWidth) continue; }
-        if (!manual && (paused || !visible || document.hidden)) break;
-        slides[active].classList.remove("is-active");
-        slides[active].setAttribute("aria-hidden","true");
-        slide.classList.add("is-active");
-        slide.removeAttribute("aria-hidden");
-        caption.textContent = slide.dataset.label;
-        active = dest;
-        break;
-      }
-      busy = false;
-      schedule();
-    }
-    hero.querySelector(".pn-player").hidden = false;
-    toggle.addEventListener("click", () => { paused = !paused; schedule(); });
-    document.getElementById("pn-next").addEventListener("click", () => next(true));
-    document.addEventListener("visibilitychange", schedule);
-    reducedMotion.addEventListener("change", () => { paused = reducedMotion.matches; schedule(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }).observe(hero);
-    }
-    const first = slides[0].querySelector("img");
-    first.addEventListener("error", () => next(true), {once:true});
-    if (first.complete && !first.naturalWidth) next(true);
-    schedule();
-  })();
 
   (function fotosDeRubros() {
     const photos = document.querySelectorAll(".rubros-stage figure");

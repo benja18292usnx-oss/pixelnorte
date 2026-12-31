@@ -1,0 +1,13 @@
+{
+  "name": "pixelnorte",
+  "private": true,
+  "scripts": {
+    "build:3d": "esbuild src/studio-scene.js --bundle --format=esm --minify --legal-comments=inline --outfile=assets/studio-scene.min.js"
+  },
+  "dependencies": {
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

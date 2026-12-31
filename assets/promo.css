@@ -4,11 +4,5 @@ html[data-pn-promo="active"] .pn-regular-only { display:none!important; }
 .pn-promo-tag { display:inline-flex; align-items:center; gap:9px; border-radius:100px; background:#ff761e; color:#111; padding:8px 14px; font:800 11px/1.25 Inter,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.1em; }
 .pn-promo-strike { display:block; font:600 clamp(16px,2.2vw,22px)/1.3 Inter,system-ui,sans-serif; color:#777; text-decoration:line-through; text-decoration-thickness:2px; margin:13px 0 3px; }
 .pn-promo-strike.light { color:#bfbfbf; }
-.pn-promo-price { display:block; font-size:inherit; line-height:inherit; }
 .pn-promo-note { font:600 12px/1.6 Inter,system-ui,sans-serif; color:#a3470a; margin-top:10px; }
 .pn-promo-note.light { color:#ffb381; }
-.pn-promo-hero { display:flex; align-items:center; gap:10px; flex-wrap:wrap; color:white; }
-.pn-promo-hero del { opacity:.7; font-size:11px; }
-.pn-promo-hero strong { color:#ffaf7b; font-size:14px; }
-.pn-promo-deadline { color:#ffbe98; font-size:11px; letter-spacing:.06em; }
-@media(max-width:450px) {.pn-promo-hero { gap:7px; } .pn-promo-hero .pn-promo-tag { padding:5px 9px; font-size:9px; } }
